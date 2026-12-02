@@ -125,7 +125,7 @@
 
   <audio
     id="screamTrack"
-    src="https://sfxmint.com/dl/female-scream-01.mp3"
+    src="https://sfxmint.com/dl/human-scream-05.mp3"
     preload="auto"
     loop>
   </audio>
@@ -249,21 +249,45 @@
           return;
         }
 
-        track.volume = 0.68;
-        track.loop = true;
+        // Full browser media volume. The device's own volume remains user-controlled.
+        track.volume = 1.0;
+        track.loop = false;
         track.currentTime = 0;
+
+        let repeatsLeft = 4;
+        let fallbackStarted = false;
+
+        function startSyntheticFallback() {
+          if (fallbackStarted) return;
+          fallbackStarted = true;
+          let rounds = 0;
+          const playRound = () => {
+            if (rounds >= 4) return;
+            rounds++;
+            playSyntheticScream();
+            if (rounds < 4) window.setTimeout(playRound, 3400);
+          };
+          playRound();
+        }
+
+        track.onerror = startSyntheticFallback;
+
+        track.onended = () => {
+          if (repeatsLeft <= 0 || fallbackStarted) return;
+          repeatsLeft--;
+          track.currentTime = 0;
+          const nextPlayback = track.play();
+          if (nextPlayback && typeof nextPlayback.catch === 'function') {
+            nextPlayback.catch(startSyntheticFallback);
+          }
+        };
 
         const playback = track.play();
         if (playback && typeof playback.catch === 'function') {
-          playback.catch(() => playSyntheticScream());
+          playback.catch(startSyntheticFallback);
         }
-
-        // Four short rounds, then stop automatically.
-        window.setTimeout(() => {
-          track.pause();
-          track.currentTime = 0;
-        }, 12000);
       }
+
 
       function triggerScare() {
         if (activated) return;
