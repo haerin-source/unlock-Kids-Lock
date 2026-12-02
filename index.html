@@ -122,6 +122,14 @@
     <div class="scare-label">KIDS LOCK // ACCESS OVERRIDE</div>
   </section>
 
+
+  <audio
+    id="screamTrack"
+    src="https://sfxmint.com/dl/female-scream-01.mp3"
+    preload="auto"
+    loop>
+  </audio>
+
   <script>
     (() => {
       const startScreen = document.getElementById('startScreen');
@@ -233,6 +241,30 @@
           // Visual effect remains available if Web Audio is unsupported.
         }
       }
+
+      function playScreamTrack() {
+        const track = document.getElementById('screamTrack');
+        if (!track) {
+          playSyntheticScream();
+          return;
+        }
+
+        track.volume = 0.68;
+        track.loop = true;
+        track.currentTime = 0;
+
+        const playback = track.play();
+        if (playback && typeof playback.catch === 'function') {
+          playback.catch(() => playSyntheticScream());
+        }
+
+        // Four short rounds, then stop automatically.
+        window.setTimeout(() => {
+          track.pause();
+          track.currentTime = 0;
+        }, 12000);
+      }
+
       function triggerScare() {
         if (activated) return;
         activated = true;
@@ -240,7 +272,7 @@
         scareScreen.setAttribute('aria-hidden', 'false');
         startScreen.hidden = true;
         document.body.style.background = '#000';
-        playSyntheticScream();
+        playScreamTrack();
       }
 
       // Any tap/click anywhere on the first screen starts the surprise.
