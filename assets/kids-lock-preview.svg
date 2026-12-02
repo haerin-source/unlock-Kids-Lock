@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080d19"/><stop offset="1" stop-color="#020307"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#eaf2ff"/><stop offset="1" stop-color="#7d91b7"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<path d="M0 110H1200M0 520H1200" stroke="#31415d" opacity=".55"/>
+<g fill="none" stroke="#263752" opacity=".35"><path d="M0 0L500 630M1200 0L700 630M0 315H1200"/></g>
+<g transform="translate(600 120)" filter="url(#glow)">
+ <path d="M-42 0v-22a42 42 0 0 1 84 0V0" stroke="url(#metal)" stroke-width="12" fill="none"/>
+ <rect x="-62" y="0" width="124" height="100" rx="15" fill="url(#metal)"/>
+ <circle cy="42" r="12" fill="#0a1020"/><path d="M-7 48h14l8 26H-15z" fill="#0a1020"/>
+</g>
+<text x="600" y="265" fill="#dbe7ff" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" letter-spacing="13">SECURE ACCESS PORTAL</text>
+<rect x="95" y="305" width="1010" height="235" rx="22" fill="#0c1220" stroke="#516585" stroke-width="2"/>
+<text x="600" y="385" fill="#f5f7fc" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="700">KIDS LOCK</text>
+<text x="600" y="443" fill="#b9c7df" text-anchor="middle" font-family="Arial,sans-serif" font-size="29">Unlock request is ready</text>
+<rect x="365" y="472" width="470" height="48" rx="8" fill="#dce8ff"/>
+<text x="600" y="505" fill="#101a2b" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="2">REVIEW REQUEST  ›</text>
+<text x="48" y="54" fill="#8293b2" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">KIDS LOCK // SYSTEM NOTICE</text>
+<text x="1152" y="54" fill="#8293b2" text-anchor="end" font-family="Arial,sans-serif" font-size="18">SECURE • ENCRYPTED</text>
+</svg>
